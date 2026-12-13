@@ -2,23 +2,64 @@ import { useState } from "react";
 import "./TrafficLight.css";
 
 function TrafficLight() {
-  // 상태 및 이벤트 함수 작성
+  const [signal, setSignal] = useState("red");
+
+  function nextLight() {
+    if (signal === "red") {
+      setSignal("yellow");
+    } else if (signal === "yellow") {
+      setSignal("green");
+    } else {
+      setSignal("red");
+    }
+  }
+
+  function resetButton() {
+    setSignal("red");
+  }
+
+  function returnButton() {
+    if (signal === "red") {
+      setSignal("green");
+    } else if (signal === "green") {
+      setSignal("yellow");
+    } else {
+      setSignal("red");
+    }
+  }
+
+  let message = "멈추세요!";
+  if (signal === "yellow") {
+    message = "주의하세요";
+  } else if (signal === "green") {
+    message = "출발하세요";
+  }
 
   return (
-    <main className="traffic-app">
+    <main className={`traffic-app ${signal}`}>
       <h1>TRAFFIC LIGHT</h1>
 
-      <div class="traffic-light">
-        <div className="light red active"></div>
-        <div className="light yellow"></div>
-        <div className="light green"></div>
+      <div className="traffic-light">
+        <div className={`light red ${signal === "red" ? "active" : ""}`}></div>
+        <div
+          className={`light yellow ${signal === "yellow" ? "active" : ""}`}
+        ></div>
+        <div
+          className={`light green ${signal === "green" ? "active" : ""}`}
+        ></div>
       </div>
-
-      <p className="message">멈추세요!</p>
+      <p className={`message ${signal}`}>{message}</p>
 
       <div className="actions">
-        <button type="button">신호 변경하기</button>
-        <button type="button">초기화</button>
+        <button type="button" onClick={nextLight}>
+          신호 변경하기
+        </button>
+        <button type="button" onClick={returnButton}>
+          이전 버튼
+        </button>
+        <button type="button" onClick={resetButton}>
+          초기화
+        </button>
       </div>
     </main>
   );

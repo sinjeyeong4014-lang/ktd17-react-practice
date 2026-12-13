@@ -44,6 +44,17 @@ body {
     box-shadow 0.3s;
 }
 
+.traffic-app.red {
+  background-color: #0e07076e;
+}
+
+.traffic-app.yellow {
+  background-color: #1c03ff;
+}
+
+.traffic-app.green {
+  background-color: #dcfce7;
+}
 .red.active {
   background-color: #ff4848;
   box-shadow: 0 0 24px #ff484880;
@@ -58,18 +69,29 @@ body {
   background-color: #36dc75;
   box-shadow: 0 0 24px #36dc7580;
 }
-
+/* 신호 변경에 따른 문자 */
 .message {
   color: #334155;
   font-size: 24px;
   font-weight: 700;
 }
 
+.message.red {
+  color: #ff4848;
+}
+
+.message.yellow {
+  color: #ffce36;
+}
+.message.green {
+  color: #36dc75;
+}
+
 .actions {
   display: flex;
   gap: 12px;
 }
-
+/* 버튼 색상과 모양등 */
 .actions button {
   padding: 14px 24px;
   border: none;
@@ -79,7 +101,10 @@ body {
   font-size: 16px;
   cursor: pointer;
 }
-
+.actions button:nth-child(2) {
+  background-color: rgba(2, 127, 253, 0.267);
+  color: #334155;
+}
 .actions button:last-child {
   background-color: #e2e8f0;
   color: #334155;
