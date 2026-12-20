@@ -135,7 +135,7 @@ function Battery() {
         {/* 추가 미션 3. 아래 버튼의 주석을 풀고 전원이 켜지면 aria-pressed를 true로 바꿔 주세요. */}
         {/*
         <button type="button" className="power" aria-pressed="false">
-          전원 켜기
+          전원 켜기 네네
         </button>
         */}
         {/* 추가 미션 1, 2. 충전 기록 확인을 눌렀을 때만 아래 영역을 보여 주세요. */}
